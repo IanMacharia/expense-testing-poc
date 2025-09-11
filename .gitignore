@@ -1,0 +1,18 @@
+# venv, cache, env
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# data & outputs
+outputs/
+data/
+notebooks/*.ipynb_checkpoints/
+
+# generated csvs (especially under outputs/)
+outputs/
+outputs/**/*.csv
+outputs/*.csv
+
+# Misc
+.DS_Store
