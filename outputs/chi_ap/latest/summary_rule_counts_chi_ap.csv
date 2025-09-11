@@ -1,5 +1,0 @@
-rule,flag_count,flag_pct
-r_threshold,46346,80.36
-r_dupe_exact,5003,8.67
-r_split,92,0.16
-r_prohibited,0,0.0
