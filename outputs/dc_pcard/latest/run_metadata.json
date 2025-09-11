@@ -1,0 +1,14 @@
+{
+  "dataset_key": "dc_pcard",
+  "slug": "dc_pcard",
+  "kind": "pcard",
+  "source": "https://opendata.dc.gov/api/download/v1/items/92842dceac234b9ca1a8266fcfd57de7/csv?layers=50",
+  "year_filter": null,
+  "rowcount": 607588,
+  "benford_chi2": 0.004038509319795122,
+  "written_at": "20250911-170030",
+  "outputs": {
+    "run_csv": "outputs\\dc_pcard\\20250911-170030\\fact_expense.csv",
+    "latest_csv": "outputs\\dc_pcard\\latest\\fact_expense.csv"
+  }
+}

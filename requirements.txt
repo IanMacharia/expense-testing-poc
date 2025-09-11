@@ -4,3 +4,4 @@ python-dotenv
 requests
 scikit-learn
 pm4py
+openpyxl

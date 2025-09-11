@@ -1,0 +1,14 @@
+{
+  "dataset_key": "chi_ap",
+  "slug": "chi_ap",
+  "kind": "ap",
+  "source": "s4vu-giwb",
+  "year_filter": 2024,
+  "rowcount": 57672,
+  "benford_chi2": 0.05641795539392382,
+  "written_at": "20250911-165310",
+  "outputs": {
+    "run_csv": "outputs\\chi_ap\\20250911-165310\\fact_expense.csv",
+    "latest_csv": "outputs\\chi_ap\\latest\\fact_expense.csv"
+  }
+}
