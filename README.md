@@ -47,6 +47,9 @@ Open, high‑variety finance datasets + an event log to cover both *transactiona
 
 ## 🗂️ Repo Structure
 
+<details>
+<summary><strong>Version 1 (Proposed Modular Structure)</strong></summary>
+
 ```
 expense-testing-poc/
 ├─ expense_poc/                      # Python package
@@ -84,6 +87,30 @@ expense-testing-poc/
 ├─ LICENSE
 ├─ .gitignore
 ```
+</details>
+
+---
+
+<details>
+<summary><strong>Version 2 (Actual Repo Structure as of 2025-09-12)</strong></summary>
+
+```
+expense-testing-poc/
+├─ .env                    # API tokens (gitignored)
+├─ .gitattributes          # LFS config for large CSVs
+├─ .gitignore              # Excludes venv, outputs, data, notebooks, .env, etc.
+├─ outputs/
+│   └─ chi_ap/
+│       ├─ 20250911-165310/
+│       │   ├─ fact_expense.csv
+│       │   └─ run_metadata.json
+│       ├─ 20250911-165625/
+│       │   ├─ fact_expense.csv
+│       │   └─ run_metadata.json
+│       └─ ...             # Other timestamped runs
+├─ README.md
+```
+</details>
 
 ---
 
@@ -112,7 +139,7 @@ flowchart LR
     A1[Chicago Reimbursements]
     A2[Chicago Vendor Payments]
     A3[DC P-Card]
-    A4[BPI 2020 Prepaid Travel (XES)]
+    A4[BPI 2020 Prepaid Travel.XES]
   end
   A1 --> S[Standardize\nschema]
   A2 --> S
