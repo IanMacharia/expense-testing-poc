@@ -1,0 +1,7 @@
+Copyright (c) 2025 Ian Macharia
+
+All rights reserved.
+
+This repository and its contents are provided for demonstration and portfolio purposes only. No part may be reproduced, distributed, or used for commercial purposes without explicit permission from the author.
+
+Organization-specific logic, proprietary thresholds, and sensitive data are excluded from public release.
