@@ -156,8 +156,7 @@ flowchart LR
 ---
 
 <details>
-<summary><strong>Existing Feature Set — Layered Assurance Model</strong></summary>
-Copilot Version 1
+<summary><strong>Existing Feature Set — Layered Assurance Model (Copilot Refactored - v1)</strong></summary>
 
 ```mermaid
 flowchart TB
@@ -237,7 +236,13 @@ flowchart TB
     class O,BI outputs;
 ```
 
-Copilot Version 2 - Refactored
+</details>
+
+---
+
+<details>
+<summary><strong>Existing Feature Set — Layered Assurance Model (Copilot Refactored - v2)</strong></summary>
+
 
 ```mermaid
 flowchart LR
@@ -317,9 +322,13 @@ classDef model      fill:#f3e5f5,stroke:#6a1b9a,stroke-width:1px;
 classDef process    fill:#ede7f6,stroke:#4527a0,stroke-width:1px;
 classDef outputs    fill:#f1f8e9,stroke:#33691e,stroke-width:1px;
 
-class Sources source;
 class I,DQ prep;
-class PR
+class PR stats;
+class R1,R2,R3,R4,R5 rules;
+class SP1,SP2 stats;
+class A model;
+class PM,PI process;
+class O,BI outputs;
 ```
 </details>
 
