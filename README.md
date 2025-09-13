@@ -139,7 +139,7 @@ flowchart LR
     A1[Chicago Reimbursements]
     A2[Chicago Vendor Payments]
     A3[DC P-Card]
-    A4[BPI 2020 Prepaid Travel.XES]
+    A4["BPI 2020 Prepaid Travel (XES)"]
   end
   A1 --> S[Standardize <br>schema]
   A2 --> S
@@ -169,7 +169,7 @@ flowchart TB
     end
 
     S --> I["Ingestion & Standardization <br>(schema align, type coercions, doc_id build)"]
-    I --> DQ"[Data Quality Checks <br>(nulls, dates, dtypes, schema sanity)"]
+    I --> DQ["Data Quality Checks <br>(nulls, dates, dtypes, schema sanity)"]
     DQ --> PR["Descriptive & Profiling Statistics <br>(distributions, z-scores, missingness)"]
 
     %% --- Deterministic Rules ---
