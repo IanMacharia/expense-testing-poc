@@ -175,7 +175,8 @@ flowchart TB
     %% --- Deterministic Rules ---
     PR --> R[Deterministic Rule Patterns]
     R -->|Thresholds| R1[Amount Thresholds]
-    R -->|Calendar|   R2["Weekend & Holiday<br>Spend"]
+    R2["Weekend & Holiday Spend"]
+    R -->|Calendar| R2
     R -->|Keys|       R3[Duplicate Detection]
     R -->|Cap evasion|R4[Split Transactions]
     R -->|Policy|     R5[Blacklisted Purchases]
