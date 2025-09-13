@@ -122,7 +122,7 @@ flowchart TB
     A --> C[3. Vendor / Employee Relationship Testing]
     B --> D[4. Temporal Pattern Analysis]
     C --> D
-    D --> E[5. Cross-Entity Comparisons (Aggregate Analytics)]
+    D --> E["5. Cross-Entity Comparisons (Aggregate Analytics)"]
     E --> F[6. Process Mining Integration]
 
     classDef foundation fill:#e3f2fd,stroke:#1565c0,stroke-width:1px;

@@ -139,7 +139,7 @@ flowchart LR
     A1[Chicago Reimbursements]
     A2[Chicago Vendor Payments]
     A3[DC P-Card]
-    A4[BPI 2020 Prepaid Travel.XES]
+    A4["BPI 2020 Prepaid Travel (XES)"]
   end
   A1 --> S[Standardize \nschema]
   A2 --> S

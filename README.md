@@ -165,12 +165,12 @@ flowchart TB
         S1[Chicago Reimbursements]
         S2[Chicago Vendor Payments]
         S3[DC P-Card]
-        S4[BPI 2020 Prepaid Travel · XES]
+        S4[BPI 2020 Prepaid Travel·XES]
     end
 
-    S --> I[Ingestion & Standardization<br>(-schema align, type coercions, doc_id build)]
-    I --> DQ[Data Quality Checks<br>(-nulls, dates, dtypes, schema sanity)]
-    DQ --> PR[Descriptive & Profiling Statistics<br>(-distributions, z-scores, missingness)]
+    S --> I["Ingestion & Standardization <br>(schema align, type coercions, doc_id build)"]
+    I --> DQ"[Data Quality Checks <br>(nulls, dates, dtypes, schema sanity)"]
+    DQ --> PR["Descriptive & Profiling Statistics <br>(distributions, z-scores, missingness)"]
 
     %% --- Deterministic Rules ---
     PR --> R[Deterministic Rule Patterns]
@@ -182,24 +182,24 @@ flowchart TB
 
     %% --- Statistical Profiles ---
     PR --> SP[Statistical Profiles]
-    SP --> SP1[Benford First-Digit<br>(-χ² GOF)]
+    SP --> SP1["Benford First-Digit <br>(χ² GOF)"]
     SP --> SP2[IQR / Z-score Outliers]
 
     %% --- Unsupervised Anomalies ---
-    PR --> A[Anomaly Detection · Unsupervised<br>(--IsolationForest; planned: LOF/Autoencoders)]
+    PR --> A[Anomaly Detection · Unsupervised <br>(IsolationForest; planned: LOF/Autoencoders)]
     R  --> A
     SP --> A
 
     %% --- Process Mining ---
-    S4 --> PM[Process Mining (-pm4py)<br>DFG, conformance, cycle-time]
-    PM --> PI[Process Insights<br>(-variants, rework, control bypasses)]
+    S4 --> PM["Process Mining (pm4py) <br>DFG, conformance, cycle-time"]
+    PM --> PI["Process Insights <br>(variants, rework, control bypasses)"]
 
     %% --- Outputs & BI ---
-    A --> O[Outputs / CSV Exports<br>(-top_anomalies, rule_counts, facts)]
+    A --> O["Outputs / CSV Exports<br>(top_anomalies, rule_counts, facts)"]
     R --> O
     SP --> O
     PI --> O
-    O --> BI[BI / Report Layer<br>(-Power BI prototype)]
+    O --> BI["BI / Report Layer <br>(Power BI prototype)"]
 
     %% --- Feedback Loops ---
     O -.review/tuning.-> R
