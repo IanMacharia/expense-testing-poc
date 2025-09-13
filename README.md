@@ -157,6 +157,7 @@ flowchart LR
 
 <details>
 <summary><strong>Existing Feature Set — Layered Assurance Model</strong></summary>
+Copilot Version 1
 
 ```mermaid
 flowchart TB
@@ -234,6 +235,91 @@ flowchart TB
     class A model;
     class PM,PI process;
     class O,BI outputs;
+```
+
+Copilot Version 2 - Refactored
+
+```mermaid
+flowchart LR
+%% --- Sources ---
+subgraph Sources
+    direction TB
+    S1[Chicago Reimbursements]
+    S2[Chicago Vendor Payments]
+    S3[DC P-Card]
+    S4[BPI 2020 Prepaid Travel - XES]
+end
+
+%% --- Ingestion & Quality ---
+I[Ingestion & Standardization – schema align, type coercions, doc_id build]
+DQ[Data Quality Checks – nulls, dates, dtypes, schema sanity]
+PR[Descriptive & Profiling Statistics – distributions, z-scores, missingness]
+
+Sources --> I --> DQ --> PR
+
+%% --- Deterministic Rules ---
+subgraph Rules[Deterministic Rule Patterns]
+    direction TB
+    R1[Amount Thresholds – Thresholds]
+    R2[Weekend-Holiday Spend – Calendar]
+    R3[Duplicate Detection – Keys]
+    R4[Split Transactions – Cap evasion]
+    R5[Blacklisted Purchases – Policy]
+end
+
+PR --> Rules
+
+%% --- Statistical Profiles ---
+subgraph Profiles[Statistical Profiles]
+    direction TB
+    SP1[Benford First-Digit – chi-squared GOF]
+    SP2[IQR / Z-score Outliers]
+end
+
+PR --> Profiles
+
+%% --- Anomaly Detection ---
+A[Anomaly Detection – IsolationForest; planned: LOF, Autoencoders]
+Profiles --> A
+Rules --> A
+PR --> A
+
+%% --- Process Mining ---
+subgraph Mining[Process Mining]
+    direction TB
+    PM[Process Mining – pm4py: DFG, conformance, cycle-time]
+    PI[Process Insights – variants, rework, control bypasses]
+end
+
+S4 --> PM --> PI
+
+%% --- Outputs & BI ---
+O[Outputs / CSV Exports – top anomalies, rule counts, facts]
+BI[BI / Report Layer – Power BI prototype]
+
+A --> O
+Rules --> O
+Profiles --> O
+PI --> O
+O --> BI
+
+%% --- Feedback Loops ---
+O -.review/tuning.-> Rules
+O -.thresholds.-> A
+PI -.control design.-> Rules
+
+%% --- Styling ---
+classDef source     fill:#e3f2fd,stroke:#1565c0,stroke-width:1px;
+classDef prep       fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px;
+classDef rules      fill:#fffde7,stroke:#f9a825,stroke-width:1px;
+classDef stats      fill:#fff3e0,stroke:#ef6c00,stroke-width:1px;
+classDef model      fill:#f3e5f5,stroke:#6a1b9a,stroke-width:1px;
+classDef process    fill:#ede7f6,stroke:#4527a0,stroke-width:1px;
+classDef outputs    fill:#f1f8e9,stroke:#33691e,stroke-width:1px;
+
+class Sources source;
+class I,DQ prep;
+class PR
 ```
 </details>
 
