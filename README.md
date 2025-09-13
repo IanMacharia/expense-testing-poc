@@ -141,18 +141,90 @@ flowchart LR
     A3[DC P-Card]
     A4[BPI 2020 Prepaid Travel.XES]
   end
-  A1 --> S[Standardize\nschema]
+  A1 --> S[Standardize \nschema]
   A2 --> S
   A3 --> S
   S --> R[Rule Engine]
-  R --> P[Profiling\nBenford/IQR/Z]
-  P --> A[Anomaly Detection\nIsolationForest]
+  R --> P[Profiling \nBenford/IQR/Z]
+  P --> A[Anomaly Detection \nIsolationForest]
   A --> O[Outputs CSVs]
-  A4 --> PM[Process Mining\npm4py]
+  A4 --> PM[Process Mining \npm4py]
   PM --> Insights[Cycle time & rework]
   O --> BI[Power BI Prototype]
   Insights --> BI
 ```
+---
+
+<details>
+<summary><strong>Existing Feature Set — Layered Assurance Model</strong></summary>
+
+```mermaid
+flowchart TB
+    %% --- Sources & Ingestion ---
+    subgraph S[Sources]
+        S1[Chicago Reimbursements]
+        S2[Chicago Vendor Payments]
+        S3[DC P-Card]
+        S4[BPI 2020 Prepaid Travel · XES]
+    end
+
+    S --> I[Ingestion & Standardization\n(schema align, type coercions, doc_id build)]
+    I --> DQ[Data Quality Checks\n(nulls, dates, dtypes, schema sanity)]
+    DQ --> PR[Descriptive & Profiling Statistics\n(distributions, z-scores, missingness)]
+
+    %% --- Deterministic Rules ---
+    PR --> R[Deterministic Rule Patterns]
+    R -->|Thresholds| R1[Amount Thresholds]
+    R -->|Calendar|   R2[Weekend/Holiday Spend]
+    R -->|Keys|       R3[Duplicate Detection]
+    R -->|Cap evasion|R4[Split Transactions]
+    R -->|Policy|     R5[Blacklisted Purchases]
+
+    %% --- Statistical Profiles ---
+    PR --> SP[Statistical Profiles]
+    SP --> SP1[Benford First-Digit\n(χ² GOF)]
+    SP --> SP2[IQR / Z-score Outliers]
+
+    %% --- Unsupervised Anomalies ---
+    PR --> A[Anomaly Detection · Unsupervised\n(IsolationForest; planned: LOF/Autoencoders)]
+    R  --> A
+    SP --> A
+
+    %% --- Process Mining ---
+    S4 --> PM[Process Mining (pm4py)\nDFG, conformance, cycle-time]
+    PM --> PI[Process Insights\n(variants, rework, control bypasses)]
+
+    %% --- Outputs & BI ---
+    A --> O[Outputs / CSV Exports\n(top_anomalies, rule_counts, facts)]
+    R --> O
+    SP --> O
+    PI --> O
+    O --> BI[BI / Report Layer\n(Power BI prototype)]
+
+    %% --- Feedback Loops ---
+    O -.review/tuning.-> R
+    O -.thresholds.-> A
+    PI -.control design.-> R
+
+    %% --- Visual Styling ---
+    classDef source     fill:#e3f2fd,stroke:#1565c0,stroke-width:1px;
+    classDef prep       fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px;
+    classDef rules      fill:#fffde7,stroke:#f9a825,stroke-width:1px;
+    classDef stats      fill:#fff3e0,stroke:#ef6c00,stroke-width:1px;
+    classDef model      fill:#f3e5f5,stroke:#6a1b9a,stroke-width:1px;
+    classDef process    fill:#ede7f6,stroke:#4527a0,stroke-width:1px;
+    classDef outputs    fill:#f1f8e9,stroke:#33691e,stroke-width:1px;
+
+    class S source;
+    class I,DQ prep;
+    class PR stats;
+    class R,R1,R2,R3,R4,R5 rules;
+    class SP,SP1,SP2 stats;
+    class A model;
+    class PM,PI process;
+    class O,BI outputs;
+```
+</details>
 
 ---
 
