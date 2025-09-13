@@ -141,14 +141,14 @@ flowchart LR
     A3[DC P-Card]
     A4[BPI 2020 Prepaid Travel.XES]
   end
-  A1 --> S[Standardize \nschema]
+  A1 --> S[Standardize <br>schema]
   A2 --> S
   A3 --> S
   S --> R[Rule Engine]
-  R --> P[Profiling \nBenford/IQR/Z]
-  P --> A[Anomaly Detection \nIsolationForest]
+  R --> P[Profiling <br>Benford/IQR/Z]
+  P --> A[Anomaly Detection <br>IsolationForest]
   A --> O[Outputs CSVs]
-  A4 --> PM[Process Mining \npm4py]
+  A4 --> PM[Process Mining <br>pm4py]
   PM --> Insights[Cycle time & rework]
   O --> BI[Power BI Prototype]
   Insights --> BI
@@ -168,9 +168,9 @@ flowchart TB
         S4[BPI 2020 Prepaid Travel · XES]
     end
 
-    S --> I[Ingestion & Standardization\n(schema align, type coercions, doc_id build)]
-    I --> DQ[Data Quality Checks\n(nulls, dates, dtypes, schema sanity)]
-    DQ --> PR[Descriptive & Profiling Statistics\n(distributions, z-scores, missingness)]
+    S --> I[Ingestion & Standardization<br>(-schema align, type coercions, doc_id build)]
+    I --> DQ[Data Quality Checks<br>(-nulls, dates, dtypes, schema sanity)]
+    DQ --> PR[Descriptive & Profiling Statistics<br>(-distributions, z-scores, missingness)]
 
     %% --- Deterministic Rules ---
     PR --> R[Deterministic Rule Patterns]
@@ -182,24 +182,24 @@ flowchart TB
 
     %% --- Statistical Profiles ---
     PR --> SP[Statistical Profiles]
-    SP --> SP1[Benford First-Digit\n(χ² GOF)]
+    SP --> SP1[Benford First-Digit<br>(-χ² GOF)]
     SP --> SP2[IQR / Z-score Outliers]
 
     %% --- Unsupervised Anomalies ---
-    PR --> A[Anomaly Detection · Unsupervised\n(IsolationForest; planned: LOF/Autoencoders)]
+    PR --> A[Anomaly Detection · Unsupervised<br>(--IsolationForest; planned: LOF/Autoencoders)]
     R  --> A
     SP --> A
 
     %% --- Process Mining ---
-    S4 --> PM[Process Mining (pm4py)\nDFG, conformance, cycle-time]
-    PM --> PI[Process Insights\n(variants, rework, control bypasses)]
+    S4 --> PM[Process Mining (-pm4py)<br>DFG, conformance, cycle-time]
+    PM --> PI[Process Insights<br>(-variants, rework, control bypasses)]
 
     %% --- Outputs & BI ---
-    A --> O[Outputs / CSV Exports\n(top_anomalies, rule_counts, facts)]
+    A --> O[Outputs / CSV Exports<br>(-top_anomalies, rule_counts, facts)]
     R --> O
     SP --> O
     PI --> O
-    O --> BI[BI / Report Layer\n(Power BI prototype)]
+    O --> BI[BI / Report Layer<br>(-Power BI prototype)]
 
     %% --- Feedback Loops ---
     O -.review/tuning.-> R
