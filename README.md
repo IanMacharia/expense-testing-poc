@@ -165,42 +165,52 @@ flowchart TB
         S1[Chicago Reimbursements]
         S2[Chicago Vendor Payments]
         S3[DC P-Card]
-        S4[BPI 2020 Prepaid Travel·XES]
+        S4[BPI 2020 Prepaid Travel - XES]
     end
 
-    S --> I["Ingestion & Standardization <br>(schema align, type coercions, doc_id build)"]
-    I --> DQ["Data Quality Checks <br>(nulls, dates, dtypes, schema sanity)"]
-    DQ --> PR["Descriptive & Profiling Statistics <br>(distributions, z-scores, missingness)"]
+    S --> I[Ingestion & Standardization – schema align, type coercions, doc_id build]
+    I --> DQ[Data Quality Checks – nulls, dates, dtypes, schema sanity]
+    DQ --> PR[Descriptive & Profiling Statistics – distributions, z-scores, missingness]
 
     %% --- Deterministic Rules ---
     PR --> R[Deterministic Rule Patterns]
     R -->|Thresholds| R1[Amount Thresholds]
-    R2["Weekend & Holiday Spend"]
+    R2[Weekend-Holiday Spend]
     R -->|Calendar| R2
-    R -->|Keys|       R3[Duplicate Detection]
-    R -->|Cap evasion|R4[Split Transactions]
-    R -->|Policy|     R5[Blacklisted Purchases]
+    R3[Duplicate Detection]
+    R -->|Keys| R3
+    R4[Split Transactions]
+    R -->|Cap evasion| R4
+    R5[Blacklisted Purchases]
+    R -->|Policy| R5
 
     %% --- Statistical Profiles ---
     PR --> SP[Statistical Profiles]
-    SP --> SP1["Benford First-Digit <br>(χ² GOF)"]
-    SP --> SP2["IQR / Z-score Outliers"]
+    SP1[Benford First-Digit – chi-squared GOF]
+    SP2[IQR / Z-score Outliers]
+    SP --> SP1
+    SP --> SP2
 
     %% --- Unsupervised Anomalies ---
-    PR --> A["Anomaly Detection · Unsupervised <br>(IsolationForest; planned: LOF/Autoencoders)"]
-    R  --> A
+    A[Anomaly Detection – IsolationForest; planned: LOF, Autoencoders]
+    PR --> A
+    R --> A
     SP --> A
 
     %% --- Process Mining ---
-    S4 --> PM["Process Mining (pm4py) <br>DFG, conformance, cycle-time"]
-    PM --> PI["Process Insights <br>(variants, rework, control bypasses)"]
+    PM[Process Mining – pm4py: DFG, conformance, cycle-time]
+    PI[Process Insights – variants, rework, control bypasses]
+    S4 --> PM
+    PM --> PI
 
     %% --- Outputs & BI ---
-    A --> O["Outputs / CSV Exports<br>(top_anomalies, rule_counts, facts)"]
+    O[Outputs / CSV Exports – top anomalies, rule counts, facts]
+    A --> O
     R --> O
     SP --> O
     PI --> O
-    O --> BI["BI / Report Layer <br>(Power BI prototype)"]
+    BI[BI / Report Layer – Power BI prototype]
+    O --> BI
 
     %% --- Feedback Loops ---
     O -.review/tuning.-> R
