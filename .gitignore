@@ -9,6 +9,10 @@ outputs/
 data/
 notebooks/*.ipynb_checkpoints/
 
+# Tableau files
+.twb
+.twbr
+
 # generated csvs (especially under outputs/)
 outputs/
 outputs/**/*.csv

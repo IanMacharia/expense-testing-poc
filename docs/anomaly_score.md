@@ -1,10 +1,46 @@
 # Anomaly Score Calculation - Expense Testing Scripts
 
-Absolutely! I’ll walk through this file line by line, clarifying its logic and asking for any missing information as needed.
+Summary: Isolation Forest Explanation, and Anomaly Scoring line by line walkthrough
+
+---
+Imagine you're in a big playground with **lots of kids** playing. Most kids are doing normal stuff—swinging, sliding, playing tag. But then you spot one kid who's wearing a superhero costume and juggling pineapples. Weird, right? That kid stands out.
+
+![alt text](isolationforest_comic.png)
+🧠 **Isolation Forest** is like a smart game that tries to find the “pineapple-juggling superhero” in a crowd of normal kids. Here's how it works:
 
 ---
 
-## What this file does (step by step):
+### 🌲 The Forest Part
+- It builds a bunch of **trees**—not real ones, but decision trees that ask yes/no questions.
+- Each tree randomly picks a question like:  
+  “Is this kid taller than 4 feet?”  
+  “Is this kid wearing red?”  
+  “Is this kid playing tag?”
+
+---
+
+### ✂️ The Isolation Part
+- Every time the tree asks a question, it **splits** the group into smaller parts.
+- The goal is to **isolate** one kid from the rest.
+- If a kid is **really different**, it takes **fewer questions** to isolate them.
+- So the pineapple-juggling superhero gets separated quickly. That’s an **anomaly**!
+
+---
+
+### 🕵️‍♂️ What It Learns
+- The algorithm checks how many questions it took to isolate each kid.
+- If it took **just a few**, that kid is probably an **outlier**.
+- If it took **lots of questions**, they’re probably just a normal kid.
+
+---
+
+### 🎯 Why It’s Cool
+- It doesn’t need to know what “weird” looks like ahead of time.
+- It just knows that **weird things are easier to spot** because they don’t blend in.
+
+---
+
+## What anomalies.py does (step by step):
 
 ### 1. Imports
 
@@ -86,5 +122,3 @@ result = compute_anomaly_scores(df, feature_cols=['amount', 'merchant_encoded', 
 - This code applies an Isolation Forest to score each transaction for anomalousness, based on selected features.
 - Returns a DataFrame with an `anomaly_score` column, ready for review, filtering, or threshold-based flagging.
 - Scores can be used to prioritize audit review or further investigation.
-
-**If you’d like a demo with your data, want help selecting features, or want to interpret results, let me know!**

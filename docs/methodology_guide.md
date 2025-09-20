@@ -1,7 +1,7 @@
 # Methodology Guide: Automated Expense Testing POC
 
-_Last updated: 2025-09-13_  
-**Author:** Ian Macharia
+_Last updated: 2025-09-20_  
+_**Author:** Ian Macharia_
 
 ---
 
@@ -71,18 +71,140 @@ def rule_duplicates(df, keys):
 
 ## 3. Anomaly Detection (Unsupervised)
 
-- **Feature engineering:** Create features (amount, transaction frequency, peer groups) for anomaly detection.
-- **Models:** Isolation Forest (current), plans for LOF, autoencoders.
-- **Calibration:** Review flagged results, tune thresholds, document effects.
+### 🔧 Feature Engineering
 
-**Purpose:**  
-- Flags unusual transactions that rules or Benford’s Law might miss (e.g., just-below-threshold claims).
-- Produces ranked lists for review, optimizing limited audit resources.
-- Aligns with best practice in data-driven auditing【Alles et al., 2006†】.
+* Construct audit-relevant features such as:
+  * **Transaction amount**
+  * **Weekend flag** (binary indicator)
+  * **Peer group z-scores** (e.g., `z_merchant_amt`, `z_emp_amt`)
+  * **Transaction frequency** or velocity metrics (optional future inclusion)
+* Ensure type consistency and null handling:
+  * Convert categorical flags to integers
+  * Fill missing values with domain-appropriate defaults (e.g., 0.0)
 
 ---
 
-## 4. Process Mining (Advanced Optional Module)
+### 🌲 Models
+
+* **Current**: Isolation Forest
+  * Leverages random partitioning to isolate outliers quickly
+  * Outputs continuous anomaly scores (higher = more anomalous)
+* **Planned**:
+  * **Local Outlier Factor (LOF)**: density-based anomaly detection
+  * **Autoencoders**: reconstruction error-based detection for high-dimensional data
+
+---
+
+### 🧪 Calibration & Interpretation
+
+#### 1. **Score Interpretation**
+
+* Use `-score_samples()` to generate anomaly scores
+* Higher scores → greater deviation from expected behavior
+* Scores are relative, not absolute—ideal for ranking
+
+#### 2. **Spot-Checking**
+
+* Sort transactions by score and manually inspect top-N (e.g., top 10)
+* Look for patterns:
+  * High dollar amounts
+  * Weekend activity
+  * Extreme peer group z-scores
+* Compare against known flags or historical audit findings
+
+#### 3. **Thresholding Strategy**
+
+* Use contamination parameter (e.g., 2%) to set expected anomaly rate
+* Calculate threshold dynamically:
+
+  ```python
+  threshold = np.percentile(scores, 98)
+  df["needs_review"] = df["anomaly_score"] > threshold
+  ```
+
+- Optionally calibrate threshold using:
+  - <details>
+    <summary>📊 Score distribution plots</summary>
+
+    **Objective**: Prioritize high-risk expense records for manual review while maintaining audit efficiency and model interpretability.
+
+    ### 🔹 Step-by-Step Thresholding Logic
+
+    1. **Score Distribution Analysis**
+        - Based on the chart, anomaly scores range from **0.32 to 0.98**, with a steep drop-off in record frequency beyond **0.85**.
+
+    2. **Threshold Definition**
+        - **Primary Review Threshold**: Flag records with scores **≥ 0.85** as *high-risk anomalies* requiring manual audit.
+        - **Secondary Review Band**: Scores between **0.75 and 0.85** are *moderate-risk* and may be sampled for spot checks or pattern analysis.
+        - **Normal Zone**: Scores **< 0.75** are considered low-risk and excluded from manual review unless triggered by other audit criteria.
+
+    3. **Review Cadence**
+        - High-risk anomalies: **100% manual review**
+        - Moderate-risk: **10–20% stratified sampling**
+        - Low-risk: **Automated pass-through unless flagged by business rules**
+
+    4. **Audit Rationale**
+        - This tiered approach balances precision and coverage, ensuring that outliers are investigated without overwhelming audit resources.
+
+        <details>
+        <summary>🖍️ Visual Annotation Concept for the Chart</summary>
+        
+        ![alt text](anomaly_distribution.png)
+
+        To make this chart presentation-ready, here’s how you can annotate it:
+
+        ### ✏️ Suggested Annotations
+
+        - **Color Bands**:
+        - Shade the chart background into three vertical bands:
+            - 🟩 **Low-Risk Zone**: 0.32–0.75
+            - 🟨 **Moderate-Risk Zone**: 0.75–0.85
+            - 🟥 **High-Risk Zone**: 0.85–0.98
+
+        - **Threshold Line**:
+        - Add a bold vertical line at **0.85** labeled:  
+            `"Audit Review Threshold – Scores ≥ 0.85 flagged for investigation"`
+
+        - **Callout Box**:
+        - Near the tail end (e.g., 0.95), add a note:  
+            `"Only X records exceed this threshold – targeted audit focus"`
+
+        - **Legend or Caption**:
+        - Include a brief caption below the chart:  
+            `"Anomaly score distribution with audit thresholds applied. Zones reflect risk tiers for expense testing."`
+
+        </details>
+
+    </details>
+  - Elbow heuristics
+  - Audit team capacity and risk tolerance
+
+#### 4. **Documentation**
+
+- Log threshold values and rationale
+- Record effects of tuning (e.g., false positives, review volume)
+- Track flagged transactions and outcomes for future model refinement
+
+---
+
+### 🎯 Purpose
+
+- Detects unusual transactions that deterministic rules or Benford’s Law may miss (e.g., just-below-threshold claims, timing anomalies)
+- Produces a **continuous risk score**, enabling ranked review rather than binary classification
+- Supports **efficient triage** of audit resources by prioritizing high-risk items
+- Aligns with best practices in data-driven auditing and forensic analytics【Alles et al., 2006†】
+
+---
+
+### 📁 Optional Enhancements
+
+- Integrate anomaly scores into PowerBI dashboards for visual triage
+- Build reusable thresholding and scoring modules for future audit cycles
+- Track flagged anomalies over time to refine contamination rate and feature selection
+
+---
+
+## 4. **Process Mining (Advanced Optional Module)**
 
 - **BPI 2020 Prepaid Travel Event Log:**  
     - XES parsing, DFG discovery, cycle-time metrics.
